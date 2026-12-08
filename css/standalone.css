@@ -1,0 +1,25 @@
+/* The standalone page: one screen, the model and its two actions. Loaded last; the other four files are the
+   shared styles the model was built with. */
+
+/* the credit, one quiet line across the top (the model is fitted below it: js/hamilton/scene.js) */
+.solo-bar { position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--topbar-h); display: flex; align-items: center; padding: 0 var(--gutter); pointer-events: none; }
+.solo-bar p { margin: 0; font: 500 .66rem/1.4 var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--text-dim); text-wrap: balance; }
+.solo-bar b { font-weight: 700; color: var(--text); }
+
+/* nothing below the model: the page is exactly one screen tall on a desktop */
+body.solo { overscroll-behavior: none; }
+@media (min-width: 901px) { body.solo .opening { height: 100vh; height: 100svh; } }
+
+/* the back arrow and the main action in plain white, not the portfolio's neon */
+body.solo .back-arrow { border-color: rgba(255, 255, 255, .5); background: rgba(10, 13, 20, .86); color: #fff; box-shadow: none; }
+body.solo .back-arrow:hover { background: #fff; color: #0a0d14; box-shadow: none; }
+body.solo .back-arrow:focus-visible { outline-color: #fff; }
+
+@media (max-width: 760px) {
+  .solo-bar p { font-size: .58rem; letter-spacing: .12em; }
+}
+
+/* the note shown when the page is opened as a file, or without JavaScript */
+.solo-file { position: fixed; z-index: 99; left: 50%; top: calc(var(--topbar-h) + 12px); transform: translateX(-50%); width: min(640px, calc(100% - 32px)); margin: 0; padding: 14px 18px; background: #1c1a14; border: 1px solid #b8e26b; color: #efe9dc; font: 500 1rem/1.5 var(--font-body, system-ui, sans-serif); }
+.solo-file[hidden] { display: none; }
+.solo-file a { color: #b8e26b; }
